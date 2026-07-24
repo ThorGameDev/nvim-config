@@ -64,6 +64,19 @@ vim.diagnostic.config({
     severity_sort = true,
 })
 
+vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
+  vim.lsp.diagnostic.on_publish_diagnostics, {
+    virtual_text = false,
+    underline = true,
+    signs = true,
+  }
+)
+vim.api.nvim_create_autocmd("CursorHold", {
+    callback = function()
+        vim.diagnostic.open_float(nil, {focus = false})
+    end
+})
+
 
 local map = vim.api.nvim_set_keymap
 local opts = { noremap = true, silent = true, desc = "Rename variable"}
