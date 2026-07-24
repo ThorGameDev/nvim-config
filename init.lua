@@ -1,0 +1,70 @@
+require("config.lazy")
+
+vim.g.mapleader = " "
+
+vim.opt.tabstop = 4
+vim.opt.softtabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.expandtab = true
+vim.opt.encoding = "utf-8"
+--vim.opt.fileformat = "unix"
+vim.opt.number = true
+vim.opt.relativenumber = true
+
+vim.opt.foldcolumn = "1"
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.foldenable = true
+vim.opt.autoindent = true
+vim.opt.updatetime = 1000
+
+vim.opt.spelllang = "en_us"
+vim.opt.spell = true
+vim.opt.hlsearch = true
+vim.opt.incsearch = true
+vim.opt.wildmenu = true
+vim.opt.undodir = "undo-dir"
+vim.opt.undofile = true
+vim.opt.history = 500
+vim.opt.cursorline = true
+
+vim.opt.background = "dark"
+vim.opt.termguicolors = true
+
+vim.cmd([[syntax enable]])
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = { '<filetype>' },
+    callback = function()
+        vim.treesitter.start()
+        vim.wo[0][0].foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+        vim.wo[0][0].foldmethod = 'expr'
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end,
+})
+
+-- Configure diagnostics to prioritize errors
+vim.diagnostic.config({
+    underline = true,
+    signs = {
+        text = {
+            [vim.diagnostic.severity.ERROR] = "",
+            [vim.diagnostic.severity.WARN]  = "",
+            [vim.diagnostic.severity.INFO]  = "",
+            [vim.diagnostic.severity.HINT]  = "",
+        },
+        linehl = {
+            [vim.diagnostic.severity.ERROR] = 'ErrorMsg',
+        },
+        numhl = {
+            [vim.diagnostic.severity.WARN] = 'WarningMsg',
+            [vim.diagnostic.severity.ERROR] = 'ErrorMsg',
+        },
+    },
+    update_in_insert = false,
+    severity_sort = true,
+})
+
+
+local map = vim.api.nvim_set_keymap
+local opts = { noremap = true, silent = true, desc = "Rename variable"}
+map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
