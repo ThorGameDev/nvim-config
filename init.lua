@@ -45,8 +45,18 @@ vim.api.nvim_create_autocmd('FileType', {
 
 -- Disable spellcheck in the terminal
 vim.api.nvim_create_autocmd("TermOpen", {
-  pattern = "*",
-  command = "setlocal nospell",
+    pattern = "*",
+    command = "setlocal nospell",
+})
+
+-- Automatically capture cursor when entering terminal
+vim.api.nvim_create_autocmd({ "TermOpen", "BufEnter", "WinEnter" }, {
+    pattern = { "term://*", "term://*:*" },
+    callback = function()
+        if vim.bo.buftype == "terminal" then
+            vim.cmd("startinsert")
+        end
+    end
 })
 
 -- Configure diagnostics to prioritize errors
@@ -81,8 +91,11 @@ vim.api.nvim_create_autocmd("CursorHold", {
 
 local map = vim.api.nvim_set_keymap
 
--- space r to rename a variable
+-- space + r to rename a variable
 map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true, desc = "Rename variable"})
 
--- exit the terminal with just escape
-map('t', '<Esc>', '<C-\\><C-n>', {noremap = true})
+-- Open the terminal with space + t
+map('n', '<leader>t', '<Cmd>terminal<CR>', { noremap = true, silent = true, desc = "Open the terminal"})
+
+-- Exit the terminal with double escape
+map('t', '<Esc><Esc>', '<C-\\><C-n>', {noremap = true})

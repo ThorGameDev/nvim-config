@@ -66,6 +66,12 @@ return {
             map('n', '<A-h>', '<Cmd>BufferPrevious<CR>', opts)
             map('n', '<A-l>', '<Cmd>BufferNext<CR>', opts)
 
+            -- exit the terminal by movement
+            map('t', '<A-,>', '<C-\\><C-n><Cmd>BufferPrevious<CR>', opts)
+            map('t', '<A-.>', '<C-\\><C-n><Cmd>BufferNext<CR>', opts)
+            map('t', '<A-h>', '<C-\\><C-n><Cmd>BufferPrevious<CR>', opts)
+            map('t', '<A-l>', '<C-\\><C-n><Cmd>BufferNext<CR>', opts)
+
             -- Re-order to previous/next
             map('n', '<A-<>', '<Cmd>BufferMovePrevious<CR>', opts)
             map('n', '<A->>', '<Cmd>BufferMoveNext<CR>', opts)
