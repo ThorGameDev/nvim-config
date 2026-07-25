@@ -31,6 +31,7 @@ vim.opt.cursorline = true
 vim.opt.background = "dark"
 vim.opt.termguicolors = true
 
+-- Set treesitter folding, highlighting, and indentation
 vim.cmd([[syntax enable]])
 vim.api.nvim_create_autocmd('FileType', {
     pattern = { '<filetype>' },
@@ -40,6 +41,12 @@ vim.api.nvim_create_autocmd('FileType', {
         vim.wo[0][0].foldmethod = 'expr'
         vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
     end,
+})
+
+-- Disable spellcheck in the terminal
+vim.api.nvim_create_autocmd("TermOpen", {
+  pattern = "*",
+  command = "setlocal nospell",
 })
 
 -- Configure diagnostics to prioritize errors
@@ -64,13 +71,7 @@ vim.diagnostic.config({
     severity_sort = true,
 })
 
-vim.lsp.handlers["textDocument/publishDiagnostics"] = vim.lsp.with(
-  vim.lsp.diagnostic.on_publish_diagnostics, {
-    virtual_text = false,
-    underline = true,
-    signs = true,
-  }
-)
+-- Show diagnostic messages on hover
 vim.api.nvim_create_autocmd("CursorHold", {
     callback = function()
         vim.diagnostic.open_float(nil, {focus = false})
@@ -79,5 +80,9 @@ vim.api.nvim_create_autocmd("CursorHold", {
 
 
 local map = vim.api.nvim_set_keymap
-local opts = { noremap = true, silent = true, desc = "Rename variable"}
-map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', opts)
+
+-- space r to rename a variable
+map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true, desc = "Rename variable"})
+
+-- exit the terminal with just escape
+map('t', '<Esc>', '<C-\\><C-n>', {noremap = true})
