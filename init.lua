@@ -95,6 +95,9 @@ local map = vim.api.nvim_set_keymap
 -- space + r to rename a variable
 map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true, desc = "Rename variable"})
 
+-- leader + c to run formatter
+map('n', '<leader>c', '<Cmd>lua vim.lsp.buf.format({ async = true })<CR>', { desc = 'Conform. Run formatter' })
+
 -- Open the terminal with space + t
 map('n', '<leader>t', '<Cmd>terminal<CR>', { noremap = true, silent = true, desc = "Open the terminal"})
 
