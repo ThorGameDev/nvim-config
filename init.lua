@@ -1,6 +1,7 @@
-require("config.lazy")
-
 vim.g.mapleader = " "
+vim.g.maplocalleader = "\\"
+
+require("config.lazy")
 
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
