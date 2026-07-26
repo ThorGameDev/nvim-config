@@ -18,8 +18,10 @@ return {
                 defaults = {
                     mappings = {
                         i = {
+                            ["<esc>"] = actions.close,
                             ["<C-k>"] = actions.preview_scrolling_up,
                             ["<C-j>"] = actions.preview_scrolling_down,
+                            ["<C-y>"] = actions.select_default,
                             ["<C-u>"] = false,
                             ["<C-d>"] = false,
                         },
