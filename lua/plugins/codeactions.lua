@@ -54,7 +54,7 @@ return {
             },
         },
         config = function()
-            vim.keymap.set({ "n", "x" }, "<leader>a", function()
+            vim.keymap.set("n", "<leader>a", function()
                 require("tiny-code-action").code_action()
             end, { noremap = true, silent = true, desc = "Code Actions" })
         end
