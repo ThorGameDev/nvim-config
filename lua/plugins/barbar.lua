@@ -91,8 +91,10 @@ return {
 
             -- Close buffer
             map('n', '<A-c>', '<Cmd>BufferClose<CR>', opts)
+            map('n', '<A-C>', '<Cmd>BufferClose!<CR>', opts)
+
             -- Restore buffer
-            map('n', '<A-C>', '<Cmd>BufferRestore<CR>', opts)
+            map('n', '<A-r>', '<Cmd>BufferRestore<CR>', opts)
 
             -- Wipeout buffer
             --                 :BufferWipeout
