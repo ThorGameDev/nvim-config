@@ -89,6 +89,14 @@ vim.api.nvim_create_autocmd("CursorHold", {
     end
 })
 
+-- Switch to english when exiting insert mode
+vim.api.nvim_create_autocmd("InsertLeave", {
+    pattern = "*",
+    callback = function()
+        vim.fn.jobstart("fcitx5-remote -s keyboard-us")
+    end,
+})
+
 
 local map = vim.api.nvim_set_keymap
 
