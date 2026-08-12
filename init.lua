@@ -12,6 +12,16 @@ vim.opt.encoding = "utf-8"
 vim.opt.number = true
 vim.opt.relativenumber = true
 
+vim.opt.list = true
+vim.opt.listchars = {
+    tab = '»·',
+    trail = "●",
+    nbsp = '␣',
+    extends = '❯',
+    precedes = '❮',
+    leadmultispace = '•·',
+}
+
 vim.opt.foldcolumn = "1"
 vim.opt.foldlevel = 99
 vim.opt.foldlevelstart = 99

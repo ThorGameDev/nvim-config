@@ -1,29 +1,27 @@
 return {
     {
+        "mason-org/mason.nvim",
+        opts = {
+            ui = {
+                icons = {
+                    package_installed = "✓",
+                    package_pending = "➜",
+                    package_uninstalled = "✗"
+                }
+            }
+        }
+    },
+    {
+        "neovim/nvim-lspconfig",
+    },
+    {
         "mason-org/mason-lspconfig.nvim",
         lazy = false,
         opts = {},
-        config = {
-        },
         dependencies = {
-            {
-                "mason-org/mason.nvim",
-                lazy = false,
-                opts = {
-                    ui = {
-                        icons = {
-                            package_installed = "✓",
-                            package_pending = "➜",
-                            package_uninstalled = "✗"
-                        }
-                    }
-                }
-            },
-            {
-                "neovim/nvim-lspconfig",
-                lazy = false,
-            }
-        }
+            "mason-org/mason.nvim",
+            "neovim/nvim-lspconfig",
+        },
     },
     {
         "hrsh7th/nvim-cmp",
