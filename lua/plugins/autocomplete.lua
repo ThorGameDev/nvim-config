@@ -46,11 +46,11 @@ return {
                 },
                 mapping = cmp.mapping.preset.insert({
                     -- Navigate between completion items
-                    ['<C-p>'] = cmp.mapping.select_prev_item({behavior = 'select'}),
-                    ['<C-n>'] = cmp.mapping.select_next_item({behavior = 'select'}),
+                    ['<C-p>'] = cmp.mapping.select_prev_item({ behavior = 'select' }),
+                    ['<C-n>'] = cmp.mapping.select_next_item({ behavior = 'select' }),
 
                     -- confirm completion
-                    ['<C-y>'] = cmp.mapping.confirm({select = true}),
+                    ['<C-y>'] = cmp.mapping.confirm({ select = true }),
 
                     -- Ctrl+Space to trigger completion menu
                     ['<C-Space>'] = cmp.mapping.complete(),

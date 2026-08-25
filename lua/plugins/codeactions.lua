@@ -28,7 +28,7 @@ return {
 
             -- Notification settings
             notify = {
-                enabled = true, -- Enable/disable all notifications
+                enabled = true,  -- Enable/disable all notifications
                 on_empty = true, -- Show notification when no code actions are found
             },
 
