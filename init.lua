@@ -99,6 +99,14 @@ vim.api.nvim_create_autocmd("CursorHold", {
     end
 })
 
+-- GDScript
+vim.lsp.config('gdscript', {
+  cmd = vim.lsp.rpc.connect('127.0.0.1', 6005),
+  filetypes = { 'gd', 'gdscript', 'gdscript3' },
+  root_markers = { 'project.godot', '.git' },
+})
+vim.lsp.enable('gdscript')
+
 -- Switch to english when exiting insert mode
 vim.api.nvim_create_autocmd("InsertLeave", {
     pattern = "*",
@@ -107,8 +115,9 @@ vim.api.nvim_create_autocmd("InsertLeave", {
     end,
 })
 
-
 local map = vim.api.nvim_set_keymap
+
+-- GDScript Autocomplete
 
 -- space + r to rename a variable
 map('n', '<leader>r', '<Cmd>lua vim.lsp.buf.rename()<CR>', { noremap = true, silent = true, desc = "Rename variable"})

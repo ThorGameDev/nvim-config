@@ -67,5 +67,5 @@ return {
                 preselect = cmp.PreselectMode.Item,
             })
         end
-    }
+    },
 }
